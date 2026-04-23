@@ -1,4 +1,4 @@
-# 🌊 ADT_MA_Python
+# 🌊 ADT_MEB_Python
 
 Projeto em **Python** para processamento e análise de dados de **ADT (Absolute Dynamic Topography)**, com foco em aplicações oceanográficas e estudo do nível do mar.
 
