@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Ambientes virtuais
+.venv/
+venv/
+env/
+
+# Distribuição e empacotamento
+build/
+dist/
+*.egg-info/
+
+# Ferramentas Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Configuração local
+.env
+.vscode/
+.idea/
+
+# Arquivos gerados pelos scripts
+figs_estat/
+*.png
+
+# Dados
+*.mat
