@@ -18,11 +18,16 @@ Este repositório reúne scripts e rotinas para leitura, manipulação, extraç�
 
 ## 🗂 Estrutura do Repositório
 
-O repositório contém principalmente:
+Os scripts disponíveis são:
 
-- Scripts em Python (`.py`)
-- Arquivos auxiliares em formato `.mat`
-- Rotinas de análise e visualização
+- `analise_estatistica_2d.py`: calcula estatísticas espaciais da TDA e gera mapas.
+- `series_temporais_12_pontos.py`: gera séries temporais e tendências para 12 pontos.
+- `series_temporais_12_pontos_estatisticas.py`: agrega as séries dos 12 pontos e calcula estatísticas gerais.
+- `series_temporais_12_pontos_filtradas.py`: aplica um filtro de três passadas e analisa a série filtrada.
+- `series_temporais_12_pontos_filtradas_com_dados.py`: compara os dados originais com a série filtrada.
+- `series_temporais_12_pontos_r2.py`: gera séries temporais com tendência e coeficiente de determinação.
+
+Os scripts esperam um arquivo MATLAB v7.3 (`adt_11y_sel.mat`) no caminho configurado no próprio código.
 
 ---
 
@@ -30,14 +35,14 @@ O repositório contém principalmente:
 
 Recomenda-se utilizar Python **3.8+**.
 
-Bibliotecas comuns utilizadas:
+Dependências utilizadas pelos scripts:
 
 - `numpy`
-- `scipy`
+- `h5py`
 - `matplotlib`
+- `cartopy`
 - `pandas`
-- `xarray`
-- `netCDF4`
+- `scipy`
 
 ---
 
@@ -46,4 +51,13 @@ Bibliotecas comuns utilizadas:
 Clone o repositório:
 
 ```bash
-git clone https://github.com/hugopl1991/ADT_MA_Python.git
+git clone https://github.com/hugopl1991/ADT_MEB_python.git
+cd ADT_MEB_python
+python -m pip install -r requirements.txt
+```
+
+---
+
+## 📄 Licença
+
+Este projeto está licenciado sob a [Licença MIT](LICENSE).
