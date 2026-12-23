@@ -4,9 +4,13 @@ import matplotlib.pyplot as plt
 import cartopy.crs as ccrs
 import cartopy.feature as cfeature
 import os
+import sys
+from pathlib import Path
+
+ARQUIVO = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent / "adt_11y_sel.mat"
 
 # Abrir arquivo .mat v7.3
-with h5py.File(r'C:/Users/lima-/Downloads/GIT_HUGO/ADT_MEB_python/adt_11y_sel.mat', 'r') as f:
+with h5py.File(ARQUIVO, "r") as f:
     print("Variáveis disponíveis:", list(f.keys()))
     adt_raw = np.array(f['topog_sel'])
     lon = np.array(f['lon_sel']).squeeze()

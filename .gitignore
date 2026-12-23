@@ -31,3 +31,4 @@ figs_estat/
 
 # Dados
 *.mat
+*.nc

@@ -4,6 +4,10 @@ import matplotlib.dates as mdates
 import pandas as pd
 from scipy.stats import linregress
 import h5py
+import sys
+from pathlib import Path
+
+ARQUIVO = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent / "adt_11y_sel.mat"
 
 # -------------------------------------------------------------
 # 1. Função do filtro de 3 passadas (equivalente ao MATLAB)
@@ -36,7 +40,7 @@ def filtro_tres_passos(nimar):
 # -------------------------------------------------------------
 # 2. Carregar dados
 # -------------------------------------------------------------
-with h5py.File('C:/Users/lima-/Downloads/python/GERAL/adt_11y_sel.mat', 'r') as f:
+with h5py.File(ARQUIVO, "r") as f:
     lon = np.array(f['lon_sel']).squeeze()
     lat = np.array(f['lat_sel']).squeeze()
     adt = np.array(f['topog_sel'])
