@@ -27,6 +27,8 @@ htmlcov/
 
 # Arquivos gerados pelos scripts
 figs_estat/
+figs_ondaletas/
+figs_ondaletas_v1/
 *.png
 
 # Dados
