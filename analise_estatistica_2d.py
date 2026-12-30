@@ -7,6 +7,15 @@ import os
 import sys
 from pathlib import Path
 
+plt.rcParams.update({
+    "font.family": "Arial",
+    "font.size": 10,
+    "axes.titlesize": 14,
+    "axes.titleweight": "bold",
+    "axes.labelsize": 11,
+    "axes.labelweight": "bold",
+})
+
 ARQUIVO = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent / "adt_11y_sel.mat"
 
 # Abrir arquivo .mat v7.3
@@ -79,9 +88,14 @@ print("Tendência média (m/século):", meantd)
 print("Desvio padrão da tendência:", stdtd)
 
 # Função auxiliar para plotar
-def plot_map(z_lonlat, levels, titulo, fname, cbar_ticks, clim=None, cmap='viridis', pontos=None):
+def plot_map(z_lonlat, levels, titulo, fname, cbar_ticks, clim=None, cmap='viridis', pontos=None,
+             ax=None, show_title=True):
     z_latlon = z_lonlat.T
-    fig, ax = plt.subplots(figsize=(12, 8), subplot_kw={'projection': ccrs.Mercator()})
+    fig = None
+    if ax is None:
+        fig, ax = plt.subplots(figsize=(12, 8), subplot_kw={'projection': ccrs.Mercator()})
+    else:
+        ax.set_aspect("auto")
     ax.set_extent([lon.min(), lon.max(), lat.min(), lat.max()], crs=ccrs.PlateCarree())
     cont = ax.contourf(LON, LAT, z_latlon, levels=levels, transform=ccrs.PlateCarree(),
                        cmap=cmap, extend='both')
@@ -92,9 +106,14 @@ def plot_map(z_lonlat, levels, titulo, fname, cbar_ticks, clim=None, cmap='virid
     gl = ax.gridlines(draw_labels=True, linestyle='--', alpha=0.5)
     gl.top_labels = False
     gl.right_labels = False
-    cb = plt.colorbar(cont, orientation='vertical', ticks=cbar_ticks, shrink=0.8)
-    cb.set_label(titulo, fontsize=14)
-    plt.title(titulo, fontsize=16)
+    gl.xlabel_style = {"size": 9, "weight": "bold"}
+    gl.ylabel_style = {"size": 9, "weight": "bold"}
+    cb = plt.colorbar(cont, ax=ax, orientation='vertical', ticks=cbar_ticks, shrink=0.82,
+                      pad=0.025)
+    cb.set_label(titulo, fontsize=11, fontweight='bold')
+    cb.ax.tick_params(labelsize=9)
+    if show_title:
+        ax.set_title(titulo, fontsize=14, fontweight='bold')
 
     # Adicionar pontos se fornecidos
     if pontos is not None:
@@ -103,8 +122,10 @@ def plot_map(z_lonlat, levels, titulo, fname, cbar_ticks, clim=None, cmap='virid
                    transform=ccrs.PlateCarree(), zorder=4, label='Pontos selecionados')
         ax.legend(loc='lower left')
 
-    plt.savefig(fname, dpi=400, bbox_inches='tight')
-    plt.close()
+    if fig is not None:
+        plt.savefig(fname, dpi=400, bbox_inches='tight')
+        plt.close(fig)
+    return cont
 
 # Pasta de saída
 os.makedirs("figs_estat", exist_ok=True)
@@ -145,3 +166,40 @@ plot_map(td, np.arange(-0.10, 0.701, 0.05),
 plot_map(td1, np.arange(0.0, 7.01, 0.5),
          "Tendência da TDA (mm/ano)", "figs_estat/adt_93a23_sel_tendencia2.png",
          np.arange(0.0, 7.01, 1.0), clim=(0.0, 7.0), pontos=pontos)
+
+# Figura agrupada na mesma ordem dos mapas apresentados no artigo:
+# média, desvio padrão, tendência e RMSE.
+fig, axs = plt.subplots(
+    2, 2, figsize=(18, 13), subplot_kw={'projection': ccrs.Mercator()},
+    constrained_layout=True,
+)
+fig.suptitle("Análise Estatística da TDA - 1993 a 2023", fontsize=18,
+             fontweight="bold")
+
+plot_map(
+    adt_media, np.arange(0.4, 0.71, 0.01),
+    "TDA (m) - média", None, np.arange(0.4, 0.71, 0.05),
+    clim=(0.4, 0.7), ax=axs[0, 0],
+)
+plot_map(
+    adt_despa, np.arange(0.0, 0.151, 0.01),
+    "TDA (m) - desvio padrão", None, np.arange(0.0, 0.151, 0.05),
+    clim=(0.0, 0.15), ax=axs[0, 1],
+)
+plot_map(
+    td, np.arange(-0.10, 0.701, 0.05),
+    "Tendência da TDA (m/século)", None, np.arange(-0.10, 0.701, 0.20),
+    clim=(-0.10, 0.70), pontos=pontos, ax=axs[1, 0],
+)
+plot_map(
+    adt_rmse, np.arange(0.0, 0.151, 0.01),
+    "Erro Quadrático Médio da Regressão (m)", None,
+    np.arange(0.0, 0.151, 0.05), clim=(0.0, 0.15), ax=axs[1, 1],
+)
+
+for ax in axs.flat:
+    ax.set_title(ax.get_title(), fontsize=14, fontweight="bold")
+
+fig.savefig("figs_estat/adt_93a23_sel_4_estatisticas.png", dpi=400,
+            bbox_inches="tight")
+plt.close(fig)

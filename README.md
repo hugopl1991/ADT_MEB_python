@@ -26,7 +26,7 @@ Os scripts disponíveis são:
 - `series_temporais_12_pontos_filtradas.py`: aplica um filtro de três passadas e analisa a série filtrada.
 - `series_temporais_12_pontos_filtradas_com_dados.py`: compara os dados originais com a série filtrada.
 - `series_temporais_12_pontos_r2.py`: gera séries temporais com tendência e coeficiente de determinação.
-- `analise_fft_12_pontos.py`: gera a FFT individual de cada ponto e a figura agrupada dos 12 pontos.
+- `analise_fft_12_pontos.py`: gera os espectros FFT individuais de cada ponto e a figura agrupada dos 12 pontos.
 - `analise_ondaletas_12_pontos.py`: executa análise tempo-frequência por ondaletas (CWT com ondaleta analítica de Morse e cone de influência) no modelo visual `parula` (referência MATLAB).
 - `analise_ondaletas_12_pontos_v1.py`: versão anterior do modelo visual das figuras de ondaletas (paleta `turbo`, sombreamento fora do cone de influência e grade horizontal).
 - `gerar_adt_regiao_periodo.py`: conversão em Python do script MATLAB `prog_02_adt_regiao_periodo.m`, usada para gerar o arquivo `.mat`.

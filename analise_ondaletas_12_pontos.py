@@ -9,6 +9,15 @@ import os
 import sys
 from pathlib import Path
 
+plt.rcParams.update({
+    "font.family": "Arial",
+    "font.size": 10,
+    "axes.titlesize": 14,
+    "axes.titleweight": "bold",
+    "axes.labelsize": 12,
+    "axes.labelweight": "bold",
+})
+
 ARQUIVO = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent / "adt_11y_sel.mat"
 
 DIAS_POR_ANO = 365.25  # Equivalente a 8766 horas/ano (365.25 * 24)
@@ -205,7 +214,7 @@ for codigo, lonsel, latsel in pontos:
 
     hemi_lon = "W" if lonsel < 0 else "E"
     hemi_lat = "S" if latsel < 0 else "N"
-    titulo = f"{codigo} ({abs(lonsel):.2f}°{hemi_lon}, {abs(latsel):.2f}°{hemi_lat})"
+    titulo = f"{codigo}" # f"{codigo} ({abs(lonsel):.2f}°{hemi_lon}, {abs(latsel):.2f}°{hemi_lat})"
 
     resultados.append({
         "codigo": codigo,
@@ -258,19 +267,22 @@ for res, ax in zip(resultados, axs):
     ax.set_yscale('log')
     ax.set_xlim(tempo_anos[0], tempo_anos[-1])
     ax.set_ylim(PERIODO_MIN_ANOS, PERIODO_MAX_ANOS)
-    ax.set_ylabel('Período (anos)', fontsize=12)
-    ax.set_xlabel('Anos', fontsize=12)
-    ax.set_title(res["titulo"], fontsize=13, fontweight='bold', pad=8)
+    ax.set_ylabel('Período (anos)', fontsize=13, fontweight='bold')
+    ax.set_xlabel('Anos', fontsize=13, fontweight='bold')
+    ax.set_title(res["titulo"], fontsize=14, fontweight='bold', pad=8)
 
 cbar = fig.colorbar(mesh, ax=axs.tolist(), shrink=0.95, pad=0.015)
-cbar.set_label('Amplitude CWT (m)', fontsize=14, fontweight='bold')
+cbar.set_label('Amplitude CWT (m)', fontsize=13, fontweight='bold')
+cbar.set_ticks(np.linspace(0.0, vmax_global, 5))
+cbar.ax.tick_params(labelsize=10)
+cbar.ax.yaxis.set_major_formatter(plt.FormatStrFormatter('%.2f'))
 
 fig.suptitle(
-    "Análise Diária por CWT das Séries de TDA (em metros) — AP-01 a RN-12 (1993–2023)",
-    fontsize=18,
+    "Análise de Ondaletas (CWT) das Séries de TDA - 12 pontos (1993-2023)",
+    fontsize=20,
     fontweight='bold',
 )
-plt.savefig('adt_ondaletas_12_pontos.png', dpi=300)
+plt.savefig('cwt_12_pontos_tda.png', dpi=300)
 
 # -------------------------------------------------------------
 # 7. Figuras individuais em alta resolução
@@ -294,13 +306,21 @@ for res in resultados:
     ax_ind.set_yscale('log')
     ax_ind.set_xlim(tempo_anos[0], tempo_anos[-1])
     ax_ind.set_ylim(PERIODO_MIN_ANOS, PERIODO_MAX_ANOS)
-    ax_ind.set_ylabel('Período (anos)', fontsize=14)
-    ax_ind.set_xlabel('Anos', fontsize=14)
-    ax_ind.set_title(f"Análise Diária por CWT (em metros) — {res['codigo']}", fontsize=14, fontweight='bold')
+    ax_ind.set_ylabel('Período (anos)', fontsize=15, fontweight='bold')
+    ax_ind.set_xlabel('Anos', fontsize=15, fontweight='bold')
+    ax_ind.set_title(
+        f"Análise de Ondaletas (CWT) - TDA - {res['codigo']}",
+        fontsize=14,
+        fontweight='bold',
+    )
 
-    fig_ind.colorbar(mesh_ind, ax=ax_ind)
+    cbar_ind = fig_ind.colorbar(mesh_ind, ax=ax_ind)
+    cbar_ind.set_label('Amplitude CWT (m)', fontsize=13, fontweight='bold')
+    cbar_ind.set_ticks(np.linspace(0.0, vmax_ind, 5))
+    cbar_ind.ax.tick_params(labelsize=9)
+    cbar_ind.ax.yaxis.set_major_formatter(plt.FormatStrFormatter('%.2f'))
     fig_ind.tight_layout()
-    fig_ind.savefig(f"figs_ondaletas/ondaleta_{res['codigo']}.png", dpi=300)
+    fig_ind.savefig(f"figs_ondaletas/cwt_{res['codigo']}_tda.png", dpi=300)
     plt.close(fig_ind)
 
 plt.show()

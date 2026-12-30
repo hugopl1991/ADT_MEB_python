@@ -5,6 +5,15 @@ import h5py
 import matplotlib.pyplot as plt
 import numpy as np
 
+plt.rcParams.update({
+    "font.family": "Arial",
+    "font.size": 10,
+    "axes.titlesize": 14,
+    "axes.titleweight": "bold",
+    "axes.labelsize": 11,
+    "axes.labelweight": "bold",
+})
+
 
 ARQUIVO = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent / "adt_11y_sel.mat"
 SAIDA = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(__file__).parent
@@ -74,7 +83,7 @@ def configurar_eixo(ax, ultimo_ponto=False):
     ax.grid(True)
     ax.tick_params(axis="both", labelsize=9)
     if ultimo_ponto:
-        ax.set_xlabel("Períodos (em anos)", fontsize=11, fontweight="bold")
+        ax.set_xlabel("Período (anos)", fontsize=11, fontweight="bold")
         ax.set_xticklabels([
             "1", "", "", "", "", "", "7", "", "", "", "", "", "13",
             "", "", "", "", "", "19", "", "", "", "", "", "25",
@@ -87,14 +96,14 @@ def configurar_eixo(ax, ultimo_ponto=False):
 def gerar_figura_individual(codigo, periodos, amplitudes):
     fig, ax = plt.subplots(figsize=(9, 5.5))
     ax.bar(periodos, amplitudes, width=0.8, linewidth=0.8)
-    ax.set_title(codigo, fontsize=13, fontweight="bold")
-    ax.set_xlabel("Períodos (em anos)", fontsize=11, fontweight="bold")
-    ax.set_ylabel("Amplitude (em m)", fontsize=11, fontweight="bold")
+    ax.set_title(f"Espectro de Fourier (FFT) - TDA - {codigo}", fontsize=13, fontweight="bold")
+    ax.set_xlabel("Período (anos)", fontsize=11, fontweight="bold")
+    ax.set_ylabel("Amplitude (m)", fontsize=11, fontweight="bold")
     ax.set_xlim(1, 31)
     ax.set_ylim(0, 0.07)
     ax.grid(True)
     fig.tight_layout()
-    fig.savefig(FIGS_INDIVIDUAIS / f"fft_{codigo}.png", dpi=300)
+    fig.savefig(FIGS_INDIVIDUAIS / f"fft_{codigo}_tda.png", dpi=300)
     plt.close(fig)
 
 
@@ -114,21 +123,21 @@ def main():
 
         ax = eixos[indice]
         ax.bar(periodos, amplitudes, width=0.8, linewidth=0.8)
-        ax.set_title(codigo, fontsize=12, fontweight="bold")
+        ax.set_title(f"{codigo}", fontsize=12, fontweight="bold")
         configurar_eixo(ax, ultimo_ponto=indice >= 8)
         if indice % 4 == 0:
-            ax.set_ylabel("Amplitude (em m)", fontsize=11, fontweight="bold")
+            ax.set_ylabel("Amplitude (m)", fontsize=11, fontweight="bold")
 
     fig.suptitle(
-        "Transformada rápida de Fourier da TDA - 12 pontos",
+        "Espectro de Fourier (FFT) das Séries de TDA - 12 pontos (1993-2023)",
         fontsize=16,
         fontweight="bold",
     )
-    fig.savefig(SAIDA / "FFT_12_PONTOS_ARTIGO_PYTHON.png", dpi=300)
+    fig.savefig(SAIDA / "fft_12_pontos_tda.png", dpi=300)
     plt.close(fig)
 
     print(f"Figuras individuais: {FIGS_INDIVIDUAIS}")
-    print(f"Figura agrupada: {SAIDA / 'FFT_12_PONTOS_ARTIGO_PYTHON.png'}")
+    print(f"Figura agrupada: {SAIDA / 'fft_12_pontos_tda.png'}")
 
 
 if __name__ == "__main__":
