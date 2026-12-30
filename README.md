@@ -1,4 +1,4 @@
-# 🌊 ADT_MEB_Python
+#  ADT_MEB_Python
 
 Projeto em **Python** para processamento e análise de dados de **topografia dinâmica absoluta (ADT)**, com foco em aplicações oceanográficas e estudo do nível do mar.
 
@@ -6,7 +6,7 @@ Este repositório reúne scripts e rotinas para leitura, manipulação, extraç�
 
 ---
 
-## 📌 Objetivos do Projeto
+##  Objetivos do Projeto
 
 - Processar dados de **ADT**
 - Realizar análises temporais e espaciais
@@ -16,7 +16,7 @@ Este repositório reúne scripts e rotinas para leitura, manipulação, extraç�
 
 ---
 
-## 🗂 Estrutura do Repositório
+##  Estrutura do Repositório
 
 Os scripts disponíveis são:
 
@@ -26,6 +26,7 @@ Os scripts disponíveis são:
 - `series_temporais_12_pontos_filtradas.py`: aplica um filtro de três passadas e analisa a série filtrada.
 - `series_temporais_12_pontos_filtradas_com_dados.py`: compara os dados originais com a série filtrada.
 - `series_temporais_12_pontos_r2.py`: gera séries temporais com tendência e coeficiente de determinação.
+- `analise_fft_12_pontos.py`: gera a FFT individual de cada ponto e a figura agrupada dos 12 pontos.
 - `analise_ondaletas_12_pontos.py`: executa análise tempo-frequência por ondaletas (CWT com ondaleta analítica de Morse e cone de influência) no modelo visual `parula` (referência MATLAB).
 - `analise_ondaletas_12_pontos_v1.py`: versão anterior do modelo visual das figuras de ondaletas (paleta `turbo`, sombreamento fora do cone de influência e grade horizontal).
 - `gerar_adt_regiao_periodo.py`: conversão em Python do script MATLAB `prog_02_adt_regiao_periodo.m`, usada para gerar o arquivo `.mat`.
@@ -38,7 +39,7 @@ python analise_estatistica_2d.py caminho/para/adt_11y_sel.mat
 
 ---
 
-## 🌐 Origem dos dados
+##  Origem dos dados
 
 O arquivo `adt_11y_sel.mat` é gerado pelo script MATLAB `prog_02_adt_regiao_periodo.m`, disponível no repositório em MATLAB. Ele seleciona uma região e um período do produto de nível do mar do **Copernicus Marine Service**.
 
@@ -62,7 +63,7 @@ python gerar_adt_regiao_periodo.py --entrada entrada.nc --saida saida.mat
 
 ---
 
-## ⚙️ Requisitos
+##  Requisitos
 
 Recomenda-se utilizar Python **3.8+**.
 
@@ -77,7 +78,7 @@ Dependências utilizadas pelos scripts:
 
 ---
 
-## 📦 Instalação
+##  Instalação
 
 Clone o repositório:
 
@@ -89,7 +90,7 @@ python -m pip install -r requirements.txt
 
 ---
 
-## ▶️ Exemplos de execução
+##  Exemplos de execução
 
 Os comandos abaixo usam o arquivo `adt_11y_sel.mat` localizado na pasta do script:
 
@@ -100,6 +101,7 @@ python series_temporais_12_pontos_estatisticas.py
 python series_temporais_12_pontos_filtradas.py
 python series_temporais_12_pontos_filtradas_com_dados.py
 python series_temporais_12_pontos_r2.py
+python analise_fft_12_pontos.py
 python analise_ondaletas_12_pontos.py
 python analise_ondaletas_12_pontos_v1.py
 ```
@@ -108,12 +110,12 @@ Os scripts também aceitam o caminho do arquivo `.mat` como primeiro argumento.
 
 ---
 
-## 🖼️ Exemplo de resultado
+##  Exemplo de resultado
 
 ![Séries temporais da ADT em 12 pontos](adt_serie_temporal_12_pontos_final.png)
 
 ---
 
-## 📄 Licença
+##  Licença
 
 Este projeto está licenciado sob a [Licença MIT](LICENSE).
