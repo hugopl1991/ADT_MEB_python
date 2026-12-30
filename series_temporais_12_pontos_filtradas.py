@@ -52,21 +52,21 @@ nutime = adt.shape[2]
 datas = pd.date_range(start='1993-01-01', periods=nutime, freq='D')
 
 # -------------------------------------------------------------
-# 3. Lista dos pontos
+# 3. Lista dos pontos (Código, Longitude, Latitude)
 # -------------------------------------------------------------
 pontos = [
-    (-51.0625, 3.8125),
-    (-49.859644,  1.704127), #(-49.9375, 0.6875),
-    (-49.510942, 0.420762), #(-48.3125, -0.5625),
-    (-46.6875, -0.6875),
-    (-45.3125, -1.3125),
-    (-44.3125, -2.4375),
-    (-41.8125, -2.6875),
-    (-41.3125, -2.8125),
-    (-40.3125, -2.8125),
-    (-38.5625, -3.6875),
-    (-37.1875, -4.8125),
-    (-35.1875, -5.4375)
+    ("AP-01", -51.0625, 3.8125),
+    ("AP-02", -49.859644, 1.704127),
+    ("PA-03", -49.510942, 0.420762),
+    ("PA-04", -46.6875, -0.6875),
+    ("MA-05", -45.3125, -1.3125),
+    ("MA-06", -44.3125, -2.4375),
+    ("PI-07", -41.8125, -2.6875),
+    ("PI-08", -41.3125, -2.8125),
+    ("CE-09", -40.3125, -2.8125),
+    ("CE-10", -38.5625, -3.6875),
+    ("RN-11", -37.1875, -4.8125),
+    ("RN-12", -35.1875, -5.4375),
 ]
 
 lonmin, lonmax = lon.min(), lon.max()
@@ -87,7 +87,7 @@ axs = axs.flatten()
 # -------------------------------------------------------------
 # 5. Loop principal
 # -------------------------------------------------------------
-for i, (lonsel, latsel) in enumerate(pontos):
+for i, (codigo, lonsel, latsel) in enumerate(pontos):
 
     indlonsel = int(np.floor((lonsel - lonmin) / dlon))
     indlatsel = int(np.floor((latsel - latmin) / dlat))
@@ -129,7 +129,7 @@ for i, (lonsel, latsel) in enumerate(pontos):
     ax.set_xlabel('Ano', fontsize=12, fontweight='bold')
     ax.set_ylabel('TDA (m)', fontsize=12, fontweight='bold')
 
-    titulo = f'A-{i+1}: {lonsel:.2f} W, {latsel:.2f} S'
+    titulo = f"TDA - {codigo}"
     ax.set_title(titulo, fontsize=13, fontweight='bold', pad=12)
 
     # ✅ Texto interno
